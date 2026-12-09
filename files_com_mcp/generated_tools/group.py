@@ -144,14 +144,14 @@ async def create_group(
     user_ids: Annotated[
         str | None,
         Field(
-            description="A list of user ids. If sent as a string, should be comma-delimited.",
+            description="A list of group member user IDs. Users listed in `admin_ids` are also members, even if omitted from this list. If sent as a string, use a comma-delimited list.",
             default=None,
         ),
     ],
     admin_ids: Annotated[
         str | None,
         Field(
-            description="A list of group admin user ids. If sent as a string, should be comma-delimited.",
+            description="A list of Group Admin user IDs. Each listed user is also a group member and receives the group's access, even if omitted from `user_ids`. If sent as a string, use a comma-delimited list.",
             default=None,
         ),
     ],
@@ -161,8 +161,8 @@ async def create_group(
     Args:
         name: Group name.
         notes: Group notes.
-        user_ids: A list of user ids. If sent as a string, should be comma-delimited.
-        admin_ids: A list of group admin user ids. If sent as a string, should be comma-delimited.
+        user_ids: A list of group member user IDs. Users listed in `admin_ids` are also members, even if omitted from this list. If sent as a string, use a comma-delimited list.
+        admin_ids: A list of Group Admin user IDs. Each listed user is also a group member and receives the group's access, even if omitted from `user_ids`. If sent as a string, use a comma-delimited list.
     """
 
     params = {}
@@ -219,14 +219,14 @@ async def update_group(
     user_ids: Annotated[
         str | None,
         Field(
-            description="A list of user ids. If sent as a string, should be comma-delimited.",
+            description="A list of group member user IDs. Users listed in `admin_ids` are also members, even if omitted from this list. If sent as a string, use a comma-delimited list.",
             default=None,
         ),
     ],
     admin_ids: Annotated[
         str | None,
         Field(
-            description="A list of group admin user ids. If sent as a string, should be comma-delimited.",
+            description="A list of Group Admin user IDs. Each listed user is also a group member and receives the group's access, even if omitted from `user_ids`. If sent as a string, use a comma-delimited list.",
             default=None,
         ),
     ],
@@ -239,8 +239,8 @@ async def update_group(
     Args:
         id: Group ID.
         notes: Group notes.
-        user_ids: A list of user ids. If sent as a string, should be comma-delimited.
-        admin_ids: A list of group admin user ids. If sent as a string, should be comma-delimited.
+        user_ids: A list of group member user IDs. Users listed in `admin_ids` are also members, even if omitted from this list. If sent as a string, use a comma-delimited list.
+        admin_ids: A list of Group Admin user IDs. Each listed user is also a group member and receives the group's access, even if omitted from `user_ids`. If sent as a string, use a comma-delimited list.
         name: Group name.
     """
 
@@ -395,14 +395,14 @@ def register_tools(mcp):
         user_ids: Annotated[
             str | None,
             Field(
-                description="A list of user ids. If sent as a string, should be comma-delimited.",
+                description="A list of group member user IDs. Users listed in `admin_ids` are also members, even if omitted from this list. If sent as a string, use a comma-delimited list.",
                 default=None,
             ),
         ],
         admin_ids: Annotated[
             str | None,
             Field(
-                description="A list of group admin user ids. If sent as a string, should be comma-delimited.",
+                description="A list of Group Admin user IDs. Each listed user is also a group member and receives the group's access, even if omitted from `user_ids`. If sent as a string, use a comma-delimited list.",
                 default=None,
             ),
         ],
@@ -430,14 +430,14 @@ def register_tools(mcp):
         user_ids: Annotated[
             str | None,
             Field(
-                description="A list of user ids. If sent as a string, should be comma-delimited.",
+                description="A list of group member user IDs. Users listed in `admin_ids` are also members, even if omitted from this list. If sent as a string, use a comma-delimited list.",
                 default=None,
             ),
         ],
         admin_ids: Annotated[
             str | None,
             Field(
-                description="A list of group admin user ids. If sent as a string, should be comma-delimited.",
+                description="A list of Group Admin user IDs. Each listed user is also a group member and receives the group's access, even if omitted from `user_ids`. If sent as a string, use a comma-delimited list.",
                 default=None,
             ),
         ],
